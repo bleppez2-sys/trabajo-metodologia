@@ -1,0 +1,253 @@
+
+import customtkinter as ctk
+
+ventana = ctk.CTk()
+
+ctk.set_appearance_mode("light")
+ctk.set_default_color_theme("blue")
+
+ventana.title("Clinica del PC - Verificacion Inicial")
+ventana.geometry("1344x768")
+ventana.configure(fg_color="#F1F4F8")
+
+# BARRA SUPERIOR
+barra_superior = ctk.CTkFrame(
+    ventana,
+    fg_color="#10233F",
+    height=85,
+    corner_radius=0
+)
+barra_superior.pack(fill="x")
+barra_superior.pack_propagate(False)
+
+titulo = ctk.CTkLabel(
+    barra_superior,
+    text="Clinica del PC - Verificacion Inicial",
+    text_color="white",
+    font=("Arial", 21, "bold")
+)
+titulo.pack(side="left", padx=25)
+
+tecnico = ctk.CTkLabel(
+    barra_superior,
+    text="Tecnico: Matias Lagos",
+    text_color="white",
+    font=("Arial", 13)
+)
+tecnico.pack(side="right", padx=30)
+
+# PROGRESO
+barra_progreso = ctk.CTkFrame(
+    ventana,
+    fg_color="#DCE5F4",
+    height=8
+)
+barra_progreso.pack(fill="x")
+
+avance = ctk.CTkFrame(
+    barra_progreso,
+    fg_color="#2860E8",
+    width=450,
+    height=8
+)
+avance.pack(side="left")
+
+# CONTENEDOR
+contenedor = ctk.CTkFrame(
+    ventana,
+    fg_color="transparent"
+)
+contenedor.pack(fill="both", expand=True, padx=30, pady=20)
+
+# PANEL IZQUIERDO
+panel_izquierdo = ctk.CTkFrame(
+    contenedor,
+    fg_color="white",
+    width=370,
+    corner_radius=12
+)
+panel_izquierdo.pack(side="left", fill="y", padx=10)
+panel_izquierdo.pack_propagate(False)
+
+titulo_resumen = ctk.CTkLabel(
+    panel_izquierdo,
+    text="Resumen del Caso Recepcionado",
+    font=("Arial", 18, "bold")
+)
+titulo_resumen.pack(padx=15, pady=20)
+
+codigo = ctk.CTkLabel(
+    panel_izquierdo,
+    text="Codigo: CPC-042 | Estado: Recepcionado",
+    font=("Arial", 12)
+)
+codigo.pack(anchor="w", padx=20, pady=5)
+
+separador = ctk.CTkFrame(
+    panel_izquierdo,
+    fg_color="#D9DDE5",
+    height=2
+)
+separador.pack(fill="x", padx=20, pady=15)
+
+datos = [
+    ("Propietario", "Diego Muñoz"),
+    ("RUT", "17.654.321-9"),
+    ("Dispositivo", "Notebook HP Pavilion 15"),
+    ("Servicio solicitado", "Mantencion Logica"),
+    ("Fecha recepcion", "09/12/2026"),
+    ("Tipo de cliente", "Alumno Regular")
+]
+
+for nombre, valor in datos:
+    etiqueta = ctk.CTkLabel(
+        panel_izquierdo,
+        text=nombre,
+        font=("Arial", 13),
+        text_color="#687386"
+    )
+    etiqueta.pack(anchor="w", padx=20, pady=(10, 0))
+
+    informacion = ctk.CTkLabel(
+        panel_izquierdo,
+        text=valor,
+        font=("Arial", 13, "bold")
+    )
+    informacion.pack(anchor="w", padx=20, pady=3)
+
+# PANEL DERECHO
+panel_derecho = ctk.CTkFrame(
+    contenedor,
+    fg_color="white",
+    corner_radius=12
+)
+panel_derecho.pack(side="right", fill="both", expand=True, padx=10)
+
+titulo_verificacion = ctk.CTkLabel(
+    panel_derecho,
+    text="Verificacion Inicial del Equipo",
+    font=("Arial", 20, "bold")
+)
+titulo_verificacion.pack(anchor="w", padx=20, pady=20)
+
+pregunta = ctk.CTkLabel(
+    panel_derecho,
+    text="¿El equipo enciende y funciona al ingresar?",
+    font=("Arial", 15, "bold")
+)
+pregunta.pack(anchor="w", padx=20, pady=5)
+
+# RESPUESTA
+fila_respuesta = ctk.CTkFrame(
+    panel_derecho,
+    fg_color="transparent"
+)
+fila_respuesta.pack(fill="x", padx=20, pady=10)
+
+respuesta = ctk.StringVar(value="si")
+
+opcion_si = ctk.CTkRadioButton(
+    fila_respuesta,
+    text="Si, funciona normalmente",
+    variable=respuesta,
+    value="si"
+)
+opcion_si.pack(side="left", padx=10)
+
+opcion_no = ctk.CTkRadioButton(
+    fila_respuesta,
+    text="No funciona / Falla critica",
+    variable=respuesta,
+    value="no"
+)
+opcion_no.pack(side="left", padx=10)
+
+# INSPECCION
+titulo_revision = ctk.CTkLabel(
+    panel_derecho,
+    text="Inspeccion Basica Rapida",
+    font=("Arial", 16, "bold")
+)
+titulo_revision.pack(anchor="w", padx=20, pady=15)
+
+revision1 = ctk.CTkCheckBox(
+    panel_derecho,
+    text="Enciende LED de encendido y arranca"
+)
+revision1.pack(anchor="w", padx=20, pady=6)
+
+revision2 = ctk.CTkCheckBox(
+    panel_derecho,
+    text="Pantalla sin daños visibles"
+)
+revision2.pack(anchor="w", padx=20, pady=6)
+
+revision3 = ctk.CTkCheckBox(
+    panel_derecho,
+    text="Teclado y trackpad funcionan"
+)
+revision3.pack(anchor="w", padx=20, pady=6)
+
+revision4 = ctk.CTkCheckBox(
+    panel_derecho,
+    text="Puertos fisicos sin daños"
+)
+revision4.pack(anchor="w", padx=20, pady=6)
+
+# OBSERVACIONES
+titulo_notas = ctk.CTkLabel(
+    panel_derecho,
+    text="Notas de Estado Inicial",
+    font=("Arial", 16, "bold")
+)
+titulo_notas.pack(anchor="w", padx=20, pady=12)
+
+entrada_notas = ctk.CTkTextbox(
+    panel_derecho,
+    height=90,
+    corner_radius=8
+)
+entrada_notas.pack(fill="x", padx=20, pady=5)
+
+# BOTON CONTINUAR
+boton_continuar = ctk.CTkButton(
+    panel_derecho,
+    text="Guardar y Pasar al Checklist (Paso 4)",
+    height=38,
+    font=("Arial", 14, "bold")
+)
+boton_continuar.pack(fill="x", padx=20, pady=12)
+
+# BOTONES INFERIORES
+fila_botones = ctk.CTkFrame(
+    panel_derecho,
+    fg_color="transparent"
+)
+fila_botones.pack(fill="x", padx=20, pady=5)
+
+boton_volver = ctk.CTkButton(
+    fila_botones,
+    text="Volver a Recepcion",
+    width=160,
+    fg_color="#8995A8"
+)
+boton_volver.pack(side="left")
+
+boton_derivar = ctk.CTkButton(
+    fila_botones,
+    text="Derivar / Contactar Propietario",
+    width=230,
+    fg_color="#8995A8"
+)
+boton_derivar.pack(side="right")
+
+# PIE DE PAGINA
+pie = ctk.CTkLabel(
+    ventana,
+    text="Clinica del PC - INACAP | Sistema de Gestion",
+    font=("Arial", 11),
+    text_color="#687386"
+)
+pie.pack(side="bottom", pady=8)
+
+ventana.mainloop()
