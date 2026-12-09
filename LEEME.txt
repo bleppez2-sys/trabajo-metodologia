@@ -1,0 +1,39 @@
+PROTOTIPO CLÍNICA DEL PC - Interfaces 1, 6, 7, 8 y 9 + menú principal
+
+1) Instalar (una vez):
+   pip install customtkinter qrcode pillow
+
+2) Abrir el prototipo:
+   python menu_principal.py
+   El menú muestra los 9 pasos. Los que aún no están en la carpeta salen en gris como "pendiente".
+   El botón "Reiniciar atención de ejemplo" deja la atención AT-0001 (datos ficticios) desde cero.
+
+3) Nombres de archivo que espera el menú (Victoria: guardar sus pantallas con estos nombres):
+   interfaz1_inscripcion.py              (listo, basado en historia2.py de Victoria)
+   interfaz2_recepcion.py
+   interfaz3_verificacion_inicial.py
+   interfaz4_checklist.py
+   interfaz5_observaciones.py
+   interfaz6_verificacion_posterior.py   
+   interfaz7_contacto_entrega.py         
+   interfaz8_prueba_conjunta.py          
+   interfaz9_cierre.py                   (listo, basado en historia1.py de Victoria)
+
+4) Para que las pantallas de Victoria también avancen al paso siguiente,
+   pegar esto antes de ventana.mainloop() y cambiar el nombre del archivo:
+
+   import subprocess, sys, os
+   def ir_a(archivo):
+       carpeta = os.path.dirname(os.path.abspath(__file__))
+       subprocess.Popen([sys.executable, os.path.join(carpeta, archivo)])
+       ventana.destroy()
+   ctk.CTkButton(ventana, text="Siguiente  >", command=lambda: ir_a("interfaz2_recepcion.py")).pack(pady=10)
+
+5) Datos compartidos entre pantallas: atencion_demo.json (se crea solo).
+   Ahí quedan el estado final, los contactos y el resultado de la prueba conjunta,
+   así la pantalla de cierre puede revisar que exista "prueba_conjunta" antes de cerrar (criterio 1 de la HU-13).
+
+Relación con el informe:
+   Interfaz 6 - HU-10 - CU-11 Verificar estado final       - RF-12
+   Interfaz 7 - HU-11 y HU-17 - CU-12 y CU-13              - RF-13
+   Interfaz 8 - HU-12 - CU-14 Realizar prueba conjunta     - RF-14
