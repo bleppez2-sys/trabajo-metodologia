@@ -1,0 +1,243 @@
+
+import customtkinter as ctk 
+
+ventana = ctk.CTk()
+ctk.set_appearance_mode("system")
+ctk.set_default_color_theme("blue")
+
+ventana.title("Clinica del PC")
+ventana.geometry("1344x768")
+ventana.configure(fg_color="#F1F4F8")
+
+
+barra_superior = ctk.CTkFrame(
+    ventana,
+    fg_color="#10233F",
+    height=75,
+    corner_radius=0
+)
+barra_superior.pack(side="top", fill="x")
+barra_superior.pack_propagate(False)
+
+titulo = ctk.CTkLabel(
+    barra_superior,
+    text="Recepción de equipos",
+    text_color="white",
+    font=("Arial", 20, "bold")
+)
+titulo.pack(side="left", padx=20)
+
+Nombre_Recepcionista = ctk.CTkLabel(
+    barra_superior,
+    text="Carolina Reyes",
+    fg_color="#BAC0D1"
+)
+Nombre_Recepcionista.pack(side="right", padx=20)
+
+
+barra_divisoria = ctk.CTkFrame(
+    ventana,
+    fg_color="#5A98EF",
+    height=50,
+    corner_radius=0
+)
+barra_divisoria.pack(side="top", fill="x")
+barra_divisoria.pack_propagate(False)
+
+
+contenedor = ctk.CTkFrame(
+    ventana,
+    fg_color="transparent"
+)
+contenedor.pack(fill="both", expand=True, padx=10, pady=10)
+
+
+etiqueta_padre = ctk.CTkFrame(
+    contenedor,
+    fg_color="#B6B8EB",
+    width=430,
+    height=550,
+    corner_radius=10
+)
+etiqueta_padre.pack(side="left", fill="y", padx=5)
+etiqueta_padre.pack_propagate(False)
+
+etiqueta_panel = ctk.CTkLabel(
+    etiqueta_padre,
+    text="Datos Cliente",
+    font=("Arial", 23, "bold")
+)
+etiqueta_panel.pack(pady=10)
+
+etiqueta_Rut = ctk.CTkLabel(
+    etiqueta_padre,
+    text="Escriba Aquí su Rut",
+    font=("Arial", 18, "bold")
+)
+etiqueta_Rut.pack(anchor="w", padx=10, pady=10)
+
+entrada_padre = ctk.CTkEntry(
+    etiqueta_padre,
+    placeholder_text="Ejemplo: 12.345.678-9",
+    width=300
+)
+entrada_padre.pack(anchor="w", padx=10, pady=10)
+
+etiqueta_nombre_completo = ctk.CTkLabel(
+    etiqueta_padre,
+    text="Escriba Aquí su nombre completo",
+    font=("Arial", 16, "bold")
+)
+etiqueta_nombre_completo.pack(anchor="w", padx=10, pady=10)
+
+entrada_Nombre_completo = ctk.CTkEntry(
+    etiqueta_padre,
+    placeholder_text="Ejemplo Macarena ignacia Reyes",
+    fg_color="#FFFFFF",
+    width=300
+)
+entrada_Nombre_completo.pack(anchor="w", padx=10, pady=10)
+
+etiqueta_numero_telefono = ctk.CTkLabel(
+    etiqueta_padre,
+    text="Escriba Aquí su número de contacto:",
+    font=("Arial", 16, "bold")
+)
+etiqueta_numero_telefono.pack(anchor="w", padx=10, pady=10)
+
+entrada_telefono = ctk.CTkEntry(
+    etiqueta_padre,
+    placeholder_text="Ejemplo +56 9 1234 5678",
+    fg_color="#F4F4FF",
+    width=300
+)
+entrada_telefono.pack(anchor="w", padx=10, pady=10)
+
+etiqueta_correo = ctk.CTkLabel(
+    etiqueta_padre,
+    text="Escriba Aquí el correo electrónico:",
+    font=("Arial", 16, "bold")
+)
+etiqueta_correo.pack(anchor="w", padx=10, pady=10)
+
+entrada_correo = ctk.CTkEntry(
+    etiqueta_padre,
+    placeholder_text="Escriba Aquí el correo electrónico",
+    width=300
+)
+entrada_correo.pack(anchor="w", padx=10, pady=10)
+
+
+etiqueta_hijo = ctk.CTkFrame(
+    contenedor,
+    fg_color="#AAA0CD",
+    corner_radius=15
+)
+etiqueta_hijo.pack(side="right", fill="both", expand=True, padx=5)
+
+
+fila_estado = ctk.CTkFrame(
+    etiqueta_hijo,
+    fg_color="transparent"
+)
+fila_estado.pack(fill="x", padx=20, pady=15)
+
+titulo2 = ctk.CTkLabel(
+    fila_estado,
+    text="Estado del Equipo",
+    font=("Arial", 21, "bold")
+)
+titulo2.pack(side="left", padx=10)
+
+opcion_estado = ctk.CTkOptionMenu(
+    fila_estado,
+    values=[
+        "No enciende el PC",
+        "Pantalla dañada",
+        "Teclado defectuoso",
+        "Problemas de batería",
+        "Daños físicos"
+    ],
+    width=250
+)
+opcion_estado.pack(side="right", padx=20)
+
+
+# TIPO DE EQUIPO
+etiqueta_tipo = ctk.CTkLabel(
+    etiqueta_hijo,
+    text="Tipo de equipo:",
+    font=("Arial", 16, "bold")
+)
+etiqueta_tipo.pack(anchor="w", padx=30, pady=10)
+
+opcion_tipo = ctk.CTkOptionMenu(
+    etiqueta_hijo,
+    values=[
+        "Computador de escritorio",
+        "Notebook",
+        "All in One"
+    ],
+    width=250
+)
+opcion_tipo.pack(anchor="w", padx=30, pady=5)
+
+
+
+etiqueta_modelo = ctk.CTkLabel(
+    etiqueta_hijo,
+    text="Modelo del computador:",
+    font=("Arial", 16, "bold")
+)
+etiqueta_modelo.pack(anchor="w", padx=30, pady=10)
+
+entrada_modelo = ctk.CTkEntry(
+    etiqueta_hijo,
+    placeholder_text="Ejemplo: HP Pavilion",
+    width=350
+)
+entrada_modelo.pack(anchor="w", padx=30, pady=5)
+
+
+etiqueta_serie = ctk.CTkLabel(
+    etiqueta_hijo,
+    text="Número de serie:",
+    font=("Arial", 16, "bold")
+)
+etiqueta_serie.pack(anchor="w", padx=30, pady=10)
+
+entrada_serie = ctk.CTkEntry(
+    etiqueta_hijo,
+    placeholder_text="Escriba el número de serie",
+    width=350
+)
+entrada_serie.pack(anchor="w", padx=30, pady=5)
+
+
+
+etiqueta_problema = ctk.CTkLabel(
+    etiqueta_hijo,
+    text="Descripción del problema:",
+    font=("Arial", 16, "bold")
+)
+etiqueta_problema.pack(anchor="w", padx=30, pady=10)
+
+entrada_problema = ctk.CTkTextbox(
+    etiqueta_hijo,
+    width=550,
+    height=100
+)
+entrada_problema.pack(anchor="w", padx=30, pady=5)
+
+ventana.mainloop()
+
+
+
+
+
+
+
+
+
+
+ventana.mainloop()
